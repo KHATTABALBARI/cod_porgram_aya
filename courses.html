@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 الدورات - كود أكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom right, #f4f6f9, #ffffff);
+      color: #1c1c1c;
+    }
+
+    header {
+      background-color: #0b1f4d;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 1.5rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .courses-section {
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .courses-section h2 {
+      margin-bottom: 2rem;
+      color: #0b1f4d;
+      font-size: 2.2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: #ffffffcc;
+      border-radius: 15px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      text-align: right;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      color: #0b1f4d;
+      font-size: 1.4rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      color: #444;
+    }
+
+    .card button {
+      background-color: #1e3a8a;
+      color: #fff;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    .card button:hover {
+      background-color: #0d47a1;
+    }
+
+    footer {
+      background-color: #0b1f4d;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">كود أكاديمي</div>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="courses.html">الدورات</a>
+      <a href="jobs.html">الوظائف</a>
+      <a href="about_us.html">من نحن</a>
+      <a href="contact_us.html">تواصل معنا</a>
+    </nav>
+  </header>
+
+  <section class="courses-section">
+    <h2>🎓 الدورات المتاحة للتسجيل</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>👨‍💻 مقدمة في البرمجة</h3>
+        <p>تعلم أساسيات البرمجة باستخدام لغة بايثون مع مشاريع تطبيقية ممتعة.</p>
+        <button class="btn" onclick="location.href='login.html'">📥 التحق الآن</button>
+      </div>
+      <div class="card">
+        <h3>🎨 تصميم واجهات المستخدم</h3>
+        <p>اصنع تطبيقات أنيقة باستخدام Figma وFlutter UI Design باحترافية.</p>
+        <button class="btn" onclick="location.href='login.html'">📥 التحق الآن</button>
+      </div>
+      <div class="card">
+        <h3>🛡️ أساسيات الأمن السيبراني</h3>
+        <p>اكتشف عالم الحماية الإلكترونية وطرق صد الهجمات السيبرانية.</p>
+        <button class="btn" onclick="location.href='login.html'">📥 التحق الآن</button>
+      </div>
+      <div class="card">
+        <h3>🌐 تطوير تطبيقات الويب</h3>
+        <p>أنشئ مواقع ديناميكية باستخدام HTML, CSS, JavaScript وNode.js.</p>
+        <button class="btn" onclick="location.href='login.html'">📥 التحق الآن</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>جميع الحقوق محفوظة © 2025 كود أكاديمي</p>
+    <p>📧 تواصل معنا عبر البريد: support@kodacademy.com</p>
+  </footer>
+</body>
+</html>

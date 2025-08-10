@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📊 نتائج الطلاب - كود أكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #0d47a1;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-back {
+      background-color: #ffc107;
+      color: #0d47a1;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+    h2 {
+      text-align: center;
+      color: #0d47a1;
+      margin-bottom: 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #e3f2fd;
+      color: #0d47a1;
+    }
+    .btn {
+      padding: 0.4rem 0.8rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-view {
+      background-color: #4caf50;
+      color: white;
+    }
+    /* نافذة التفاصيل */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 300px;
+      transform: translate(-50%, -50%);
+      background-color: white;
+      border: 2px solid #0d47a1;
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      text-align: center;
+    }
+    .popup h3 {
+      color: #0d47a1;
+      margin-bottom: 1rem;
+    }
+    .popup button {
+      margin-top: 1rem;
+      background-color: #0d47a1;
+      color: white;
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.3);
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📊 نتائج الطلاب</h1>
+    <button class="btn-back" onclick="window.location.href='teacher_dashboard.html'">🔙 رجوع</button>
+  </header>
+
+  <div class="container">
+    <h2>نتائج اختبارات الدورات</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>اسم الطالب</th>
+          <th>الدورة</th>
+          <th>الدرجة</th>
+          <th>الحالة</th>
+          <th>التحكم</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>محمد علي</td>
+          <td>البرمجة للمبتدئين</td>
+          <td>85%</td>
+          <td>ناجح ✅</td>
+          <td><button class="btn btn-view" onclick="showDetails(this)">👁️ عرض التفاصيل</button></td>
+        </tr>
+        <tr>
+          <td>سعاد أحمد</td>
+          <td>تصميم واجهات</td>
+          <td>60%</td>
+          <td>ناجح ✅</td>
+          <td><button class="btn btn-view" onclick="showDetails(this)">👁️ عرض التفاصيل</button></td>
+        </tr>
+        <tr>
+          <td>علي قاسم</td>
+          <td>الذكاء الاصطناعي</td>
+          <td>45%</td>
+          <td>راسب ❌</td>
+          <td><button class="btn btn-view" onclick="showDetails(this)">👁️ عرض التفاصيل</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- نافذة التفاصيل -->
+  <div class="overlay" id="overlay" onclick="closePopup()"></div>
+  <div class="popup" id="popup">
+    <h3>📄 تفاصيل النتيجة</h3>
+    <p id="studentName"></p>
+    <p id="courseName"></p>
+    <p id="grade"></p>
+    <p id="status"></p>
+    <button onclick="closePopup()">إغلاق</button>
+  </div>
+
+  <script>
+    function showDetails(button) {
+      const row = button.closest('tr');
+      const name = row.children[0].textContent;
+      const course = row.children[1].textContent;
+      const grade = row.children[2].textContent;
+      const status = row.children[3].textContent;
+
+      document.getElementById("studentName").textContent = `👤 الطالب: ${name}`;
+      document.getElementById("courseName").textContent = `📘 الدورة: ${course}`;
+      document.getElementById("grade").textContent = `🎯 الدرجة: ${grade}`;
+      document.getElementById("status").textContent = `📌 الحالة: ${status}`;
+
+      document.getElementById("overlay").style.display = "block";
+      document.getElementById("popup").style.display = "block";
+    }
+
+    function closePopup() {
+      document.getElementById("overlay").style.display = "none";
+      document.getElementById("popup").style.display = "none";
+    }
+  </script>
+</body>
+</html>

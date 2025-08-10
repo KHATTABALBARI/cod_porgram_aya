@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>👨‍🎓 طلاب مادة تصميم واجهات المستخدم - كود أكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #0d47a1;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-group {
+      margin-bottom: 1.5rem;
+    }
+    .btn {
+      background-color: #1976d2;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 0 0.3rem;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+    .btn:hover {
+      background-color: #0d47a1;
+    }
+    .btn-back {
+      background-color: #ffc107;
+      color: #0d47a1;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+    h2 {
+      text-align: center;
+      color: #0d47a1;
+      margin-bottom: 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #e3f2fd;
+      color: #0d47a1;
+    }
+    .btn-view {
+      background-color: #4caf50;
+      color: white;
+      padding: 0.4rem 0.8rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-accept {
+      background-color: #2e7d32;
+      color: white;
+      padding: 0.4rem 0.8rem;
+      margin: 0 2px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-reject {
+      background-color: #c62828;
+      color: white;
+      padding: 0.4rem 0.8rem;
+      margin: 0 2px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .counter-box {
+      margin-bottom: 1.5rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎨 طلاب دورة: تصميم واجهات المستخدم</h1>
+    <button class="btn-back" onclick="window.location.href='teacher_courses.html'">🔙 رجوع</button>
+  </header>
+
+  <div class="container">
+    <h2>📋 قائمة الطلاب المسجلين</h2>
+
+    <div class="btn-group">
+      <button class="btn" onclick="showStudents('all')">👥 عرض الكل</button>
+      <button class="btn" onclick="showStudents('pending')">⏳ في الانتظار</button>
+      <button class="btn" onclick="showStudents('accepted')">✅ المقبولين</button>
+      <button class="btn" onclick="showStudents('rejected')">❌ المرفوضين</button>
+    </div>
+
+    <div class="counter-box" id="counter">
+      👥 عدد الطلاب: 3 | ⏳ بانتظار الموافقة: 1 | ✅ المقبولين: 1 | ❌ المرفوضين: 1
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>اسم الطالب</th>
+          <th>البريد الإلكتروني</th>
+          <th>الحالة</th>
+          <th>التحكم</th>
+        </tr>
+      </thead>
+      <tbody id="studentTable">
+        <tr data-status="pending">
+          <td>نهى يحيى</td>
+          <td>noha@codeacademy.com</td>
+          <td class="status">⏳ في الانتظار</td>
+          <td>
+            <button class="btn-accept" onclick="changeStatus(this, 'accepted')">قبول</button>
+            <button class="btn-reject" onclick="changeStatus(this, 'rejected')">رفض</button>
+          </td>
+        </tr>
+        <tr data-status="accepted">
+          <td>رامي عبد الله</td>
+          <td>rami@codeacademy.com</td>
+          <td class="status" style="color: green; font-weight: bold;">✅ مقبول</td>
+          <td>
+            <button class="btn-view">👁️ عرض</button>
+          </td>
+        </tr>
+        <tr data-status="rejected">
+          <td>ليلى خالد</td>
+          <td>leila@codeacademy.com</td>
+          <td class="status" style="color: red; font-weight: bold;">❌ مرفوض</td>
+          <td>
+            <button class="btn-view">👁️ عرض</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    function changeStatus(button, newStatus) {
+      const row = button.closest('tr');
+      const statusCell = row.querySelector('.status');
+      const actionsCell = button.parentElement;
+      if (newStatus === 'accepted') {
+        statusCell.textContent = '✅ مقبول';
+        statusCell.style.color = 'green';
+        statusCell.style.fontWeight = 'bold';
+      } else {
+        statusCell.textContent = '❌ مرفوض';
+        statusCell.style.color = 'red';
+        statusCell.style.fontWeight = 'bold';
+      }
+      row.dataset.status = newStatus;
+      actionsCell.innerHTML = '<button class="btn-view">👁️ عرض</button>';
+      updateCounter();
+    }
+
+    function showStudents(filter) {
+      const rows = document.querySelectorAll('#studentTable tr');
+      rows.forEach(row => {
+        if (filter === 'all' || row.dataset.status === filter) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    function updateCounter() {
+      const rows = document.querySelectorAll('#studentTable tr');
+      let total = 0, pending = 0, accepted = 0, rejected = 0;
+      rows.forEach(row => {
+        total++;
+        switch (row.dataset.status) {
+          case 'pending': pending++; break;
+          case 'accepted': accepted++; break;
+          case 'rejected': rejected++; break;
+        }
+      });
+      document.getElementById('counter').textContent = `👥 عدد الطلاب: ${total} | ⏳ بانتظار الموافقة: ${pending} | ✅ المقبولين: ${accepted} | ❌ المرفوضين: ${rejected}`;
+    }
+  </script>
+</body>
+</html>

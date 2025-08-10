@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📊 نتائج اختبار مادة البرمجة - كود أكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #0d47a1;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-back {
+      background-color: #ffc107;
+      color: #0d47a1;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      text-align: center;
+      color: #0d47a1;
+      margin-bottom: 1.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+    }
+
+    th, td {
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #e3f2fd;
+      color: #0d47a1;
+    }
+
+    .status-pass {
+      color: green;
+      font-weight: bold;
+    }
+
+    .status-fail {
+      color: red;
+      font-weight: bold;
+    }
+
+    .stats-box {
+      background-color: #e3f2fd;
+      color: #0d47a1;
+      padding: 1rem;
+      border-radius: 10px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📊 نتائج دورة: مقدمة في البرمجة</h1>
+    <button class="btn-back" onclick="window.location.href='teacher_courses.html'">🔙 رجوع</button>
+  </header>
+
+  <div class="container">
+    <h2>📈 نتائج الطلاب</h2>
+
+    <div class="stats-box" id="stats">
+      👥 إجمالي الطلاب: 0 | ✅ ناجحين: 0 | ❌ راسبين: 0 | 🔢 متوسط الدرجات: 0%
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>اسم الطالب</th>
+          <th>الدرجة</th>
+          <th>الحالة</th>
+        </tr>
+      </thead>
+      <tbody id="resultsTable">
+        <!-- الصفوف تُضاف تلقائياً -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const students = [
+      { name: "آمنة أحمد", grade: 92 },
+      { name: "محمد خالد", grade: 65 },
+      { name: "إيمان حسن", grade: 48 },
+      { name: "أحمد سعيد", grade: 77 }
+    ];
+
+    const resultsTable = document.getElementById("resultsTable");
+    const statsBox = document.getElementById("stats");
+
+    let total = students.length;
+    let passed = 0;
+    let failed = 0;
+    let totalGrades = 0;
+
+    students.forEach(student => {س
+      const row = document.createElement("tr");
+      const status = student.grade >= 60 ? "✅ ناجح" : "❌ راسب";
+      const statusClass = student.grade >= 60 ? "status-pass" : "status-fail";
+
+      if (student.grade >= 60) passed++;
+      else failed++;
+
+      totalGrades += student.grade;
+
+      row.innerHTML = `
+        <td>${student.name}</td>
+        <td>${student.grade}%</td>
+        <td class="${statusClass}">${status}</td>
+      `;
+      resultsTable.appendChild(row);
+    });
+
+    const avg = (totalGrades / total).toFixed(1);
+    statsBox.textContent = `👥 إجمالي الطلاب: ${total} | ✅ ناجحين: ${passed} | ❌ راسبين: ${failed} | 🔢 متوسط الدرجات: ${avg}%`;
+  </script>
+</body>
+</html>

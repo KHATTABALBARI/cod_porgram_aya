@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📖 تفاصيل الدورة - كود أكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #1e3a8a;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-back {
+      background-color: #facc15;
+      color: #1e3a8a;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+    }
+    h2, h3 {
+      color: #1e3a8a;
+    }
+    .lesson {
+      margin-bottom: 2rem;
+    }
+    .question {
+      background-color: #f0f4ff;
+      border: 1px solid #ccc;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+    .question input[type="radio"] {
+      margin-left: 10px;
+    }
+    .btn {
+      background-color: #1e3a8a;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 1rem;
+    }
+    video {
+      width: 100%;
+      max-height: 360px;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📖 تفاصيل الدورة</h1>
+    <button class="btn-back" onclick="history.back()">🔙 رجوع</button>
+  </header>
+
+  <div class="container">
+    <h2 id="courseTitle">اسم الدورة</h2>
+    <p id="courseDescription">وصف الدورة سيظهر هنا...</p>
+
+    <div id="lessonContainer"></div>
+  </div>
+
+  <script>
+    const courseName = new URLSearchParams(window.location.search).get("course") || "الدورة غير معروفة";
+    const courseTitle = document.getElementById("courseTitle");
+    const courseDescription = document.getElementById("courseDescription");
+    const lessonContainer = document.getElementById("lessonContainer");
+
+    const courseData = {
+      "البرمجة للمبتدئين": {
+        description: "مقدمة في البرمجة بلغة بايثون من الصفر للمبتدئين.",
+        lessons: [
+          {
+            title: "الدرس 1: ما هي البرمجة؟",
+            video: "https://www.w3schools.com/html/mov_bbb.mp4",
+            content: "البرمجة هي طريقة لإعطاء الأوامر للحاسوب لتنفيذ مهام معينة.",
+            questions: [
+              { type: "truefalse", question: "هل البرمجة تعني كتابة أوامر للحاسوب؟", correct: "true" },
+              { type: "multiple", question: "ما هي لغة برمجة؟", options: ["أداة رسم", "لغة للتواصل مع الحاسوب", "برنامج تشغيل", "متصفح"], correct: 1 }
+            ]
+          },
+          {
+            title: "الدرس 2: المتغيرات",
+            video: "https://www.w3schools.com/html/movie.mp4",
+            content: "المتغير هو مكان في الذاكرة نستخدمه لتخزين البيانات.",
+            questions: [
+              { type: "truefalse", question: "المتغير لا يمكن تغييره بعد تعريفه؟", correct: "false" },
+              { type: "multiple", question: "ما نوع المتغير الذي يخزن نص؟", options: ["int", "float", "string", "bool"], correct: 2 }
+            ]
+          }
+        ]
+      }
+    };
+
+    courseTitle.textContent = courseName;
+    if (!courseData[courseName]) {
+      courseDescription.textContent = "لا يوجد بيانات لهذه الدورة.";
+      return;
+    }
+    courseDescription.textContent = courseData[courseName].description;
+
+    let currentLesson = 0;
+    showLesson(currentLesson);
+
+    function showLesson(index) {
+      const lesson = courseData[courseName].lessons[index];
+      lessonContainer.innerHTML = `
+        <div class="lesson">
+          <h3>${lesson.title}</h3>
+          <video controls src="${lesson.video}"></video>
+          <p>${lesson.content}</p>
+          ${lesson.questions.map((q, i) => renderQuestion(q, i)).join('')}
+          <button class="btn" onclick="nextLesson()">التالي</button>
+        </div>
+      `;
+    }
+
+    function renderQuestion(q, index) {
+      if (q.type === "truefalse") {
+        return `
+          <div class="question">
+            <p>${q.question}</p>
+            <label><input type="radio" name="q${index}" value="true">صح</label>
+            <label><input type="radio" name="q${index}" value="false">خطأ</label>
+          </div>
+        `;
+      } else if (q.type === "multiple") {
+        return `
+          <div class="question">
+            <p>${q.question}</p>
+            ${q.options.map((opt, i) => `<label><input type="radio" name="q${index}" value="${i}">${opt}</label><br>`).join('')}
+          </div>
+        `;
+      }
+      return "";
+    }
+
+    function nextLesson() {
+      currentLesson++;
+      if (currentLesson < courseData[courseName].lessons.length) {
+        showLesson(currentLesson);
+      } else {
+        lessonContainer.innerHTML = `
+          <h3>🎉 تهانينا!</h3>
+          <p>لقد أنهيت الدورة بنجاح. يمكنك الآن إجراء الاختبار النهائي.</p>
+          <button class="btn" onclick="alert('🚀 الانتقال للاختبار النهائي!')">بدء الاختبار النهائي</button>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>📁 ملفات البرمجة - كود أكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f3f6fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #0d47a1;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-back {
+      background-color: #ffca28;
+      color: #0d47a1;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      text-align: center;
+      color: #0d47a1;
+      margin-bottom: 1.5rem;
+    }
+
+    .upload-box {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    input[type="file"] {
+      padding: 0.5rem;
+      font-size: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    th, td {
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #e3f2fd;
+      color: #0d47a1;
+    }
+
+    .btn-delete {
+      background-color: #e53935;
+      color: white;
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn-delete:hover {
+      background-color: #b71c1c;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>📁 ملفات مادة: مقدمة في البرمجة</h1>
+    <button class="btn-back" onclick="window.location.href='teacher_courses.html'">🔙 رجوع</button>
+  </header>
+
+  <div class="container">
+    <h2>📄 إدارة الملفات التعليمية</h2>
+
+    <div class="upload-box">
+      <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"/>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>اسم الملف</th>
+          <th>الحجم</th>
+          <th>النوع</th>
+          <th>التحكم</th>
+        </tr>
+      </thead>
+      <tbody id="fileTable">
+        <!-- الملفات المرفوعة ستظهر هنا -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const fileTable = document.getElementById("fileTable");
+
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      if (file) {
+        const row = document.createElement("tr");
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = file.name;
+
+        const sizeCell = document.createElement("td");
+        sizeCell.textContent = (file.size / 1024).toFixed(1) + " KB";
+
+        const typeCell = document.createElement("td");
+        typeCell.textContent = file.type || "غير معروف";
+
+        const actionCell = document.createElement("td");
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "🗑️ حذف";
+        deleteBtn.className = "btn-delete";
+        deleteBtn.onclick = () => row.remove();
+        actionCell.appendChild(deleteBtn);
+
+        row.appendChild(nameCell);
+        row.appendChild(sizeCell);
+        row.appendChild(typeCell);
+        row.appendChild(actionCell);
+
+        fileTable.appendChild(row);
+      }
+
+      // Reset input to allow re-upload same file again
+      fileInput.value = "";
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>📘 إدارة الدورات - المعلم | كود أكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f3f6fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #0d47a1;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .btn-back {
+      background-color: #ffca28;
+      color: #0d47a1;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background-color: #fff;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      text-align: center;
+      color: #0d47a1;
+      margin-bottom: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: #fafafa;
+      border-radius: 15px;
+      padding: 1.5rem;
+      border: 1px solid #ddd;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      color: #0d47a1;
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
+
+    .card p {
+      margin-bottom: 1rem;
+      color: #444;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .btn {
+      background-color: #0d47a1;
+      color: white;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .btn:hover {
+      background-color: #093a85;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📘 إدارة دوراتي التعليمية</h1>
+    <button class="btn-back" onclick="window.location.href='teacher_dashboard.html'">🔙 رجوع</button>
+  </header>
+
+  <div class="container">
+    <h2>📚 الدورات التي تقوم بتدريسها</h2>
+    <div class="grid">
+
+      <!-- دورة 1 -->
+      <div class="card">
+        <h3>🧑‍💻 مقدمة في البرمجة</h3>
+        <p>👥 عدد الطلاب: 32</p>
+        <div class="actions">
+          <button class="btn" onclick="location.href='course_programming_students.html'">👥 الطلاب</button>
+          <button class="btn" onclick="location.href='course_programming_files.html'">📁 الملفات</button>
+          <button class="btn" onclick="location.href='course_programming_tests.html'">📝 الاختبارات</button>
+          <button class="btn" onclick="location.href='course_programming_results.html'">📊 النتائج</button>
+        </div>
+      </div>
+
+      <!-- دورة 2 -->
+      <div class="card">
+        <h3>🎨 تصميم واجهات المستخدم</h3>
+        <p>👥 عدد الطلاب: 27</p>
+        <div class="actions">
+          <button class="btn" onclick="location.href='course_ui_students.html'">👥 الطلاب</button>
+          <button class="btn" onclick="location.href='course_ui_files.html'">📁 الملفات</button>
+          <button class="btn" onclick="location.href='course_ui_tests.html'">📝 الاختبارات</button>
+          <button class="btn" onclick="location.href='course_ui_results.html'">📊 النتائج</button>
+        </div>
+      </div>
+
+      <!-- دورة 3 -->
+      <div class="card">
+        <h3>🤖 الذكاء الاصطناعي</h3>
+        <p>👥 عدد الطلاب: 41</p>
+        <div class="actions">
+          <button class="btn" onclick="location.href='course_ai_students.html'">👥 الطلاب</button>
+          <button class="btn" onclick="location.href='course_ai_files.html'">📁 الملفات</button>
+          <button class="btn" onclick="location.href='course_ai_tests.html'">📝 الاختبارات</button>
+          <button class="btn" onclick="location.href='course_ai_results.html'">📊 النتائج</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

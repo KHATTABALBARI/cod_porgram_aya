@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة المعلم - كود أكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f6f9;
+    }
+    header {
+      background-color: #0d47a1;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .container {
+      display: flex;
+    }
+    nav {
+      width: 230px;
+      background-color: #ffffff;
+      border-left: 1px solid #ddd;
+      height: 100vh;
+      padding: 2rem 1rem;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    nav a {
+      display: block;
+      color: #0d47a1;
+      text-decoration: none;
+      margin-bottom: 1rem;
+      font-weight: bold;
+    }
+    .main {
+      flex-grow: 1;
+      padding: 2rem;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background-color: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .card h3 {
+      margin-bottom: 1rem;
+      color: #0d47a1;
+      font-size: 1.3rem;
+    }
+    .card span {
+      font-size: 2rem;
+      color: #ff9800;
+      font-weight: bold;
+    }
+    button.logout {
+      background-color: #ef5350;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📘 لوحة المعلم - كود أكاديمي</h1>
+    <button class="logout" onclick="window.location.href='login.html'">🚪 تسجيل الخروج</button>
+  </header>
+
+  <div class="container">
+    <nav>
+      <a href="teacher_courses.html">📚 إدارة الدورات</a>
+      <a href="Teacher Files.html">📁 الملفات التعليمية</a>
+      <a href="Teacher Exams.html">📝 الاختبارات</a>
+      <a href="Teacher Results.html">🎯 نتائج الطلاب</a>
+      <a href="teacher_profile.html">👤 الملف الشخصي</a>
+    </nav>
+
+    <div class="main">
+      <h2>👋 مرحبًا أستاذ/ة، إليك لمحة سريعة</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>📘 عدد الدورات</h3>
+          <span id="coursesCount">0</span>
+        </div>
+        <div class="card">
+          <h3>👨‍🎓 عدد الطلاب</h3>
+          <span id="studentsCount">0</span>
+        </div>
+        <div class="card">
+          <h3>⭐ التقييم العام</h3>
+          <span id="rating">0.0</span>
+        </div>
+        <div class="card">
+          <h3>💰 الأرباح</h3>
+          <span id="earnings">$0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // بيانات تجريبية قابلة للتغيير لاحقًا من قاعدة بيانات
+    const teacherStats = {
+      courses: 4,
+      students: 123,
+      rating: 4.8,
+      earnings: 250
+    };
+
+    // إدخال البيانات في الصفحة
+    document.getElementById('coursesCount').textContent = teacherStats.courses;
+    document.getElementById('studentsCount').textContent = teacherStats.students;
+    document.getElementById('rating').textContent = teacherStats.rating;
+    document.getElementById('earnings').textContent = `$${teacherStats.earnings}`;
+  </script>
+</body>
+</html>

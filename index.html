@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كود أكاديمي - الصفحة الرئيسية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    .partners-section {
+  background-color: #f0f2f5;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.partners-section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+  color: #0b1f4d;
+  font-weight: bold;
+}
+
+.partners-logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.partner-logo {
+  width: 140px;
+  height: 80px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.partner-logo:hover {
+  transform: scale(1.08);
+}
+
+.partner-logo img {
+  max-width: 80%;
+  max-height: 60px;
+  object-fit: contain;
+}
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: #f0f2f5;
+      color: #1c1c1c;
+    }
+
+    header {
+      background-color: #0b1f4d;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #80deea;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 1.5rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #80deea;
+    }
+
+    .login-button {
+      background-color: #80deea;
+      color: #0b1f4d;
+      padding: 0.4rem 1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(11, 31, 77, 0.6), rgba(11, 31, 77, 0.7)), url('https://images.unsplash.com/photo-1584697964403-e5f3c5d0921f?fit=crop&w=1470&q=80') center/cover;
+      color: white;
+      text-align: center;
+      padding: 8rem 2rem;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero .btn {
+      background-color: #80deea;
+      color: #0b1f4d;
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      margin: 0 0.7rem;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.3s;
+    }
+
+    .hero .btn:hover {
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #0b1f4d;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      color: #0b1f4d;
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+    }
+
+    .stats .number {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #26c6da;
+    }
+
+    .partners {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 2rem;
+      animation: scroll 30s linear infinite;
+    }
+
+    .partner-logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background-color: #fff;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .partner-logo img {
+      width: 80%;
+      height: auto;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    footer {
+      background-color: #0b1f4d;
+      color: white;
+      padding: 2rem;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🚀 كود أكاديمي</div>
+    <nav>
+      <a href="#">🏠 الرئيسية</a>
+      <a href="courses.html">📚 الدورات</a>
+      <a href="jobs.html">💼 الوظائف</a>
+      <a href="about_us.html">👥 من نحن</a>
+      <a href="contact_us.html">📬 تواصل معنا</a>
+      <a href="login.html" class="login-button">🔐 تسجيل الدخول</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>🌟 تعلّيم. تدرّيب. توظّيف.</h1>
+    <p>مستقبل التعليم والعمل يبدأ من كود أكاديمي</p>
+    <button class="btn" onclick="window.location.href='register.html'">🚀 ابدأ الآن</button>
+    <button class="btn" onclick="window.location.href='jobs.html'">🔍 تصفّح الوظائف</button>
+  </section>
+
+  <section class="features">
+    <h2>✨ مميزات المنصة</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🎓 كورسات احترافية</h3>
+        <p>تعلم من أفضل المعلمين في مختلف المجالات التقنية الحديثة.</p>
+      </div>
+      <div class="card">
+        <h3>🧪 اختبارات فورية</h3>
+        <p>اختبر مهاراتك مباشرة واحصل على نتائجك فورًا بكل سهولة.</p>
+      </div>
+      <div class="card">
+        <h3>📜 شهادات معتمدة</h3>
+        <p>احصل على شهادات أنيقة ومعتمدة لتوثيق إنجازاتك.</p>
+      </div>
+      <div class="card">
+        <h3>💼 فرص عمل حقيقية</h3>
+        <p>تقدّم لوظائف حقيقية مقدمة من شركائنا المعتمدين.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="users">
+    <h2>👥 لكل مستخدم مكانه في كود أكاديمي</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>👨‍🎓 الطالب</h3>
+        <p>تعلّم، اختبر، واحصل على شهادتك وانطلق نحو المستقبل بثقة.</p>
+      </div>
+      <div class="card">
+        <h3>👨‍🏫 المعلم</h3>
+        <p>أنشئ دوراتك، راقب طلابك، وشارك معرفتك مع العالم.</p>
+      </div>
+      <div class="card">
+        <h3>🏢 الشركة</h3>
+        <p>اعثر على أفضل المواهب المؤهلة لسوق العمل التقني.</p>
+      </div>
+      <div class="card">
+        <h3>💼 الموظف</h3>
+        <p>ابحث عن فرصتك الذهبية، وابدأ مسيرتك المهنية معنا.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <h2>📊 إحصائياتنا</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="number">+300</div>
+        <p>طالب نشط</p>
+      </div>
+      <div class="card">
+        <div class="number">+50</div>
+        <p>معلم محترف</p>
+      </div>
+      <div class="card">
+        <div class="number">+100</div>
+        <p>دورة تعليمية</p>
+      </div>
+      <div class="card">
+        <div class="number">+20</div>
+        <p>شركة مشاركة</p>
+      </div>
+    </div>
+  </section>
+
+
+    <section class="partners-section">
+      <h2>🌍 شركاؤنا في النجاح</h2>
+      <div class="partners-logos">
+        <div class="partner-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/IBM_logo.svg/1024px-IBM_logo.svg.png" alt="IBM"></div>
+        <div class="partner-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Logo_Tesla_Motors.svg" alt="Tesla"></div>
+        <div class="partner-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple"></div>
+        <div class="partner-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft"></div>
+        <div class="partner-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/0/02/Google_2015_logo.svg" alt="Google"></div>
+        <div class="partner-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Meta_Platforms_Inc._logo.svg" alt="Meta"></div>
+        <div class="partner-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e8/Amazon_logo.svg" alt="Amazon"></div>
+        <div class="partner-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Intel-logo.svg" alt="Intel"></div>
+        <div class="partner-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Oracle_logo.svg" alt="Oracle"></div>
+        <div class="partner-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Samsung_Logo.svg" alt="Samsung"></div>
+      </div>
+    </section>
+    
+  
+
+  <footer>
+    <p>جميع الحقوق محفوظة © 2025 كود أكاديمي</p>
+    <p>تواصل معنا: support@kodacademy.com</p>
+  </footer>
+</body>
+</html>

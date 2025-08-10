@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📋 لوحة الموظف - كود أكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #1e3a8a;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-logout, .btn-edit-profile {
+      background-color: #ef4444;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 0.5rem;
+    }
+    .btn-edit-profile {
+      background-color: #10b981;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+    }
+    h2 {
+      color: #1e3a8a;
+      margin-bottom: 1rem;
+    }
+    .profile-info {
+      margin-bottom: 2rem;
+      line-height: 2;
+    }
+    .editable {
+      background-color: #f0fdf4;
+      border: 1px solid #10b981;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      padding: 0.8rem;
+      border-bottom: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background-color: #e0e7ff;
+      color: #1e3a8a;
+    }
+    .documents {
+      margin-top: 1.5rem;
+    }
+    .documents ul {
+      list-style: none;
+      padding: 0;
+    }
+    .documents li {
+      background-color: #f9fafb;
+      padding: 0.5rem 1rem;
+      margin: 0.5rem 0;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📋 لوحة الموظف</h1>
+    <div>
+      <button class="btn-edit-profile" onclick="enableEdit()">📝 الملف الشخصي</button>
+      <button class="btn-logout" onclick="alert('تم تسجيل الخروج')">🚪 تسجيل الخروج</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>👤 معلومات الموظف</h2>
+    <div class="profile-info">
+      <p><strong>الاسم:</strong> <span id="name" contenteditable="false" class="editable">محمد العلي</span></p>
+      <p><strong>البريد الإلكتروني:</strong> <span id="email" contenteditable="false" class="editable">mohamed@company.com</span></p>
+      <p><strong>المسمى الوظيفي:</strong> <span id="job" contenteditable="false" class="editable">مطور ويب</span></p>
+      <p><strong>تاريخ التعيين:</strong> <span id="date" contenteditable="false" class="editable">2025-07-10</span></p>
+    </div>
+
+    <h2>📌 المهام الحالية</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>المهمة</th>
+          <th>الحالة</th>
+          <th>تاريخ التسليم</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>تصميم الصفحة</td>
+          <td>قيد التنفيذ</td>
+          <td>2025-08-05</td>
+        </tr>
+        <tr>
+          <td>اختبار النظام</td>
+          <td>منجزة</td>
+          <td>2025-07-28</td>
+        </tr>
+        <tr>
+          <td>إضافة التقارير</td>
+          <td>لم تبدأ</td>
+          <td>2025-08-12</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="documents">
+      <h2>📑 مستنداتي</h2>
+      <ul>
+        <li>✅ عقد التوظيف.pdf</li>
+        <li>✅ تقييم شهر يوليو.pdf</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function enableEdit() {
+      const fields = ['name', 'email', 'job', 'date'];
+      fields.forEach(id => {
+        const el = document.getElementById(id);
+        el.contentEditable = true;
+        el.style.backgroundColor = '#fff';
+        el.style.border = '1px dashed #10b981';
+      });
+      alert("الآن يمكنك تعديل بيانات الملف الشخصي. لا تنسَ حفظ التغييرات عند التطبيق الكامل لاحقًا.");
+    }
+  </script>
+</body>
+</html>

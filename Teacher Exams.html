@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📝 إدارة الاختبارات - كود أكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #0d47a1;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-back {
+      background-color: #ffc107;
+      color: #0d47a1;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+    h2 {
+      text-align: center;
+      color: #0d47a1;
+      margin-bottom: 2rem;
+    }
+    .btn {
+      padding: 0.4rem 0.8rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-add {
+      background-color: #4caf50;
+      color: white;
+      margin-bottom: 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #e3f2fd;
+      color: #0d47a1;
+    }
+    .btn-edit {
+      background-color: #2196f3;
+      color: white;
+    }
+    .btn-delete {
+      background-color: #f44336;
+      color: white;
+    }
+    .form-popup {
+      display: none;
+      background-color: #f9f9f9;
+      border: 2px solid #ccc;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      border-radius: 10px;
+    }
+    .form-popup input {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 0.7rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    .form-popup .btn-save {
+      background-color: #0d47a1;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📝 إدارة الاختبارات</h1>
+    <button class="btn-back" onclick="window.location.href='teacher_dashboard.html'">🔙 رجوع</button>
+  </header>
+
+  <div class="container">
+    <h2>📋 قائمة الاختبارات</h2>
+    <button class="btn btn-add" onclick="toggleForm()">➕ إضافة اختبار جديد</button>
+
+    <div class="form-popup" id="testForm">
+      <input type="text" id="courseName" placeholder="📘 اسم الدورة">
+      <input type="number" id="questionCount" placeholder="🔢 عدد الأسئلة">
+      <input type="number" id="duration" placeholder="⏱️ المدة بالدقائق">
+      <button class="btn btn-save" onclick="addTest()">✅ حفظ الاختبار</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>اسم الدورة</th>
+          <th>عدد الأسئلة</th>
+          <th>المدة (دقائق)</th>
+          <th>التحكم</th>
+        </tr>
+      </thead>
+      <tbody id="testsTable">
+        <tr>
+          <td>مقدمة في البرمجة</td>
+          <td>10</td>
+          <td>15</td>
+          <td>
+            <button class="btn btn-edit">✏️ تعديل</button>
+            <button class="btn btn-delete" onclick="this.closest('tr').remove()">🗑️ حذف</button>
+          </td>
+        </tr>
+        <tr>
+          <td>الذكاء الاصطناعي</td>
+          <td>15</td>
+          <td>20</td>
+          <td>
+            <button class="btn btn-edit">✏️ تعديل</button>
+            <button class="btn btn-delete" onclick="this.closest('tr').remove()">🗑️ حذف</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    function toggleForm() {
+      const form = document.getElementById("testForm");
+      form.style.display = form.style.display === "none" || form.style.display === "" ? "block" : "none";
+    }
+
+    function addTest() {
+      const name = document.getElementById("courseName").value.trim();
+      const count = document.getElementById("questionCount").value.trim();
+      const time = document.getElementById("duration").value.trim();
+
+      if (!name || !count || !time) {
+        alert("يرجى ملء جميع الحقول");
+        return;
+      }
+
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${name}</td>
+        <td>${count}</td>
+        <td>${time}</td>
+        <td>
+          <button class="btn btn-edit">✏️ تعديل</button>
+          <button class="btn btn-delete" onclick="this.closest('tr').remove()">🗑️ حذف</button>
+        </td>
+      `;
+
+      document.getElementById("testsTable").appendChild(row);
+
+      // إغلاق النموذج وتفريغ الحقول
+      document.getElementById("testForm").style.display = "none";
+      document.getElementById("courseName").value = "";
+      document.getElementById("questionCount").value = "";
+      document.getElementById("duration").value = "";
+    }
+  </script>
+</body>
+</html>

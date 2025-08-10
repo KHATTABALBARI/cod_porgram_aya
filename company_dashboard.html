@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🏢 لوحة تحكم الشركة - كود أكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #1e3a8a;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background-color: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    .card h2 {
+      margin: 0.5rem 0;
+      color: #1e3a8a;
+    }
+    .card p {
+      font-size: 14px;
+      color: #555;
+    }
+    .btn {
+      margin-top: 1rem;
+      background-color: #1e3a8a;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏢 لوحة تحكم الشركة</h1>
+    <button class="btn" onclick="logout()">🚪 تسجيل خروج</button>
+  </header>
+
+  <div class="container">
+    <div class="stats">
+      <div class="card">
+        <h2 id="jobsCount">0</h2>
+        <p>الوظائف المنشورة</p>
+        <button class="btn" onclick="location.href='add_job.html'">➕ أضف وظيفة</button>
+      </div>
+      <div class="card">
+        <h2 id="applicantsCount">0</h2>
+        <p>عدد المتقدمين</p>
+        <button class="btn" onclick="location.href='applicants_list.html'">👥 عرض المتقدمين</button>
+      </div>
+      <div class="card">
+        <h2 id="acceptedCount">0</h2>
+        <p>الموظفون المقبولون</p>
+        <button class="btn" onclick="location.href='company_employees.html'">👨‍💼 إدارة الموظفين</button>
+      </div>
+      <div class="card">
+        <h2>📬</h2>
+        <p>الرسائل والإشعارات</p>
+        <button class="btn" onclick="location.href='company_messages.html'">📨 البريد</button>
+      </div>
+      <div class="card">
+        <h2>👤 الملف الشخصي</h2>
+        <p><strong>اسم الشركة:</strong> شركة التقنية الذكية</p>
+        <p><strong>البريد:</strong> smart@company.com</p>
+        <p><strong>التخصص:</strong> الذكاء الاصطناعي</p>
+        <button class="btn" onclick="location.href='edit_profile.html'">✏️ تعديل الملف</button>
+      </div>
+      
+    </div>
+  </div>
+
+  <script>
+    function logout() {
+      alert("🚪 تم تسجيل الخروج بنجاح");
+      window.location.href = 'index.html';
+    }
+
+    // بيانات وهمية - سيتم استبدالها بقاعدة بيانات لاحقًا
+    const stats = {
+      jobs: 4,
+      applicants: 18,
+      accepted: 3
+    };
+
+    document.getElementById("jobsCount").textContent = stats.jobs;
+    document.getElementById("applicantsCount").textContent = stats.applicants;
+    document.getElementById("acceptedCount").textContent = stats.accepted;
+  </script>
+</body>
+</html>

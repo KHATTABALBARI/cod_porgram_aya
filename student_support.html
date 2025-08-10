@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💬 الدعم الطلابي - كود أكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #1e3a8a;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-back {
+      background-color: #facc15;
+      color: #1e3a8a;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .container {
+      max-width: 800px;
+      margin: 2rem auto;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+    }
+    h2 {
+      color: #1e3a8a;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      resize: none;
+    }
+    .btn-submit {
+      background-color: #1e3a8a;
+      color: white;
+      padding: 0.6rem 1.4rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-top: 1rem;
+      cursor: pointer;
+    }
+    .message {
+      margin-top: 1rem;
+      padding: 1rem;
+      background-color: #ecfdf5;
+      color: #047857;
+      border: 1px solid #047857;
+      border-radius: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💬 الدعم الطلابي</h1>
+    <button class="btn-back" onclick="history.back()">🔙 رجوع</button>
+  </header>
+
+  <div class="container">
+    <h2>هل تواجه مشكلة؟</h2>
+    <p>يرجى كتابة سؤالك أو مشكلتك أدناه وسنقوم بالرد عليك في أقرب وقت ممكن:</p>
+    <textarea id="supportMessage" placeholder="اكتب رسالتك هنا..."></textarea>
+    <button class="btn-submit" onclick="submitSupport()">📨 إرسال</button>
+    <div class="message" id="confirmation">✅ تم إرسال رسالتك بنجاح! سنقوم بالرد عليك قريبًا.</div>
+  </div>
+
+  <script>
+    function submitSupport() {
+      const msg = document.getElementById("supportMessage").value.trim();
+      const confirmation = document.getElementById("confirmation");
+      if (msg.length === 0) {
+        alert("الرجاء كتابة رسالة قبل الإرسال.");
+        return;
+      }
+      // هنا يتم إرسال الرسالة للسيرفر في حال وجود نظام خلفي (Backend)
+      console.log("تم إرسال الدعم:", msg);
+      document.getElementById("supportMessage").value = "";
+      confirmation.style.display = "block";
+    }
+  </script>
+</body>
+</html>

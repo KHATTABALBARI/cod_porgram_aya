@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>👥 موظفو الشركة - كود أكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #1e3a8a;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-back {
+      background-color: #facc15;
+      color: #1e3a8a;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+    }
+    h2 {
+      color: #1e3a8a;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .filters {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .filters button {
+      margin: 0 0.5rem;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      background-color: #e0e7ff;
+      color: #1e3a8a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 0.8rem;
+      border-bottom: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background-color: #e0e7ff;
+      color: #1e3a8a;
+    }
+    .btn-remove {
+      background-color: #dc2626;
+      color: white;
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-interview {
+      background-color: #10b981;
+      color: white;
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>👥 موظفو الشركة</h1>
+    <button class="btn-back" onclick="history.back()">🔙 رجوع</button>
+  </header>
+
+  <div class="container">
+    <h2>📋 قائمة الموظفين المعينين</h2>
+    <div class="filters">
+      <button onclick="filterByTitle('all')">📋 عرض الكل</button>
+      <button onclick="filterByTitle('برمجة الويب')">💻 برمجة الويب</button>
+      <button onclick="filterByTitle('الذكاء الاصطناعي')">🤖 الذكاء الاصطناعي</button>
+      <button onclick="filterByTitle('إدارة المشاريع')">📊 إدارة المشاريع</button>
+    </div>
+    <table id="employeeTable">
+      <thead>
+        <tr>
+          <th>الاسم</th>
+          <th>المسمى الوظيفي</th>
+          <th>تاريخ التعيين</th>
+          <th>إجراء</th>
+          <th>المقابلة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- سيتم تعبئة الموظفين بالجافا سكربت -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const employees = [
+      { name: "خالد السالمي", title: "برمجة الويب", date: "2025-07-12", interviewDate: null },
+      { name: "ريهام السعدي", title: "الذكاء الاصطناعي", date: "2025-07-15", interviewDate: null },
+      { name: "أحمد فؤاد", title: "إدارة المشاريع", date: "2025-07-20", interviewDate: null }
+    ];
+
+    const tableBody = document.querySelector("#employeeTable tbody");
+
+    function renderEmployees(list) {
+      tableBody.innerHTML = "";
+      list.forEach((emp, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${emp.name}</td>
+          <td>${emp.title}</td>
+          <td>${emp.date}</td>
+          <td><button class="btn-remove" onclick="removeEmployee(this)">🗑️ إزالة</button></td>
+          <td>
+            ${emp.interviewDate 
+              ? `🕒 ${emp.interviewDate}` 
+              : `<button class="btn-interview" onclick="setInterview(this, ${index})">📅 مقابلة</button>`}
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    function filterByTitle(title) {
+      if (title === 'all') {
+        renderEmployees(employees);
+      } else {
+        const filtered = employees.filter(emp => emp.title === title);
+        renderEmployees(filtered);
+      }
+    }
+
+    function removeEmployee(button) {
+      if (confirm("هل أنت متأكد من إزالة هذا الموظف؟")) {
+        const row = button.closest("tr");
+        row.remove();
+      }
+    }
+
+    function setInterview(button, index) {
+      const now = new Date().toLocaleString();
+      employees[index].interviewDate = now;
+      renderEmployees(employees);
+    }
+
+    // عرض جميع الموظفين عند التحميل الأول
+    renderEmployees(employees);
+  </script>
+</body>
+</html>

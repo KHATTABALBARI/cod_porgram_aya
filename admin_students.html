@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة الطلاب - كود أكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      background-color: #f4f6f9;
+    }
+    header {
+      background-color: #0d47a1;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h1 {
+      font-size: 1.6rem;
+    }
+    .container {
+      padding: 2rem;
+    }
+    .actions {
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn {
+      background-color: #1976d2;
+      color: white;
+      padding: 0.5rem 1.2rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn:hover {
+      background-color: #0d47a1;
+    }
+    input[type="text"] {
+      padding: 0.5rem 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      width: 300px;
+      font-size: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    th, td {
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+    }
+    th {
+      background-color: #e3f2fd;
+      color: #0d47a1;
+    }
+    .status-active {
+      color: green;
+      font-weight: bold;
+    }
+    .status-banned {
+      color: red;
+      font-weight: bold;
+    }
+    .btn-sm {
+      padding: 0.3rem 0.8rem;
+      font-size: 0.9rem;
+      margin: 0 0.3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>👨‍🎓 إدارة الطلاب</h1>
+    <button class="btn" onclick="window.location.href='admin_dashboard.html'">🔙 رجوع للوحة التحكم</button>
+  </header>
+
+  <div class="container">
+    <div class="actions">
+      <input type="text" id="searchInput" placeholder="🔍 ابحث باسم الطالب أو بريده الإلكتروني">
+      <button class="btn" onclick="window.location.href='add_student.html'">➕ إضافة طالب</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>الاسم الكامل</th>
+          <th>البريد الإلكتروني</th>
+          <th>الحالة</th>
+          <th>إجراءات</th>
+        </tr>
+      </thead>
+      <tbody id="studentTable">
+        <tr>
+          <td>أحمد محمد صالح</td>
+          <td>ahmed@example.com</td>
+          <td><span class="status-active">مفعل</span></td>
+          <td>
+            <button class="btn btn-sm">✏️ تعديل</button>
+            <button class="btn btn-sm" style="background-color:#ef5350">🗑️ حذف</button>
+          </td>
+        </tr>
+        <tr>
+          <td>ليلى عبدالله</td>
+          <td>layla@example.com</td>
+          <td><span class="status-banned">محظور</span></td>
+          <td>
+            <button class="btn btn-sm">✏️ تعديل</button>
+            <button class="btn btn-sm" style="background-color:#ef5350">🗑️ حذف</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // 🔍 البحث داخل الجدول
+    document.getElementById("searchInput").addEventListener("input", function () {
+      const value = this.value.toLowerCase();
+      const rows = document.querySelectorAll("#studentTable tr");
+
+      rows.forEach(row => {
+        const name = row.children[0].textContent.toLowerCase();
+        const email = row.children[1].textContent.toLowerCase();
+        row.style.display = (name.includes(value) || email.includes(value)) ? "" : "none";
+      });
+    });
+
+    // 🗑️ حذف الطالب
+    document.querySelectorAll(".btn-sm").forEach(btn => {
+      if (btn.textContent.includes("🗑️")) {
+        btn.addEventListener("click", function () {
+          if (confirm("هل أنت متأكد من حذف هذا الطالب؟")) {
+            this.closest("tr").remove();
+          }
+        });
+      }
+
+      // ✏️ تعديل الطالب
+      if (btn.textContent.includes("✏️")) {
+        btn.addEventListener("click", function () {
+          alert("🚧 سيتم توجيهك إلى صفحة تعديل الطالب لاحقًا.");
+        });
+      }
+    });
+  </script>
+</body>
+</html>

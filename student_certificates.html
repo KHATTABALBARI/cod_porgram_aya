@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📊 شهادات الطالب - كود أكاديمي</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(to bottom right, #dbeafe, #ffffff);
+      margin: 0;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .result-box {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 700px;
+      margin: auto;
+    }
+
+    h1 {
+      color: #1e3a8a;
+      margin-bottom: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2rem;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ccc;
+    }
+
+    th {
+      background-color: #1e3a8a;
+      color: white;
+    }
+
+    .btn {
+      background-color: #1e3a8a;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 1.5rem;
+    }
+
+    .btn:hover {
+      background-color: #0f256b;
+    }
+  </style>
+</head>
+<body>
+  <div class="result-box">
+    <h1>📜 شهادات الطالب</h1>
+    <p><strong>الاسم:</strong> <span id="studentName">---</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>المادة</th>
+          <th>الدرجة</th>
+          <th>التاريخ</th>
+          <th>📥 تحميل</th>
+        </tr>
+      </thead>
+      <tbody id="certificatesTable"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const { jsPDF } = window.jspdf;
+
+    const name = localStorage.getItem("studentName") || "اسم الطالب";
+    document.getElementById("studentName").textContent = name;
+
+    const certificates = JSON.parse(localStorage.getItem("certificates") || "[]");
+
+    const table = document.getElementById("certificatesTable");
+
+    certificates.forEach((cert, index) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${cert.subject}</td>
+        <td>${cert.score} / 100</td>
+        <td>${cert.date}</td>
+        <td><button class="btn" onclick="generatePDF(${index})">PDF</button></td>
+      `;
+      table.appendChild(row);
+    });
+
+    
+
+    function generatePDF(index) {
+      const cert = certificates[index];
+      const doc = new jsPDF();
+
+      doc.setFontSize(20);
+      doc.text("🎓 كود أكاديمي", 105, 20, { align: "center" });
+      doc.setFontSize(14);
+      doc.text(`يشهد كود أكاديمي أن`, 105, 40, { align: "center" });
+      doc.setFontSize(16);
+      doc.text(`${cert.name}`, 105, 55, { align: "center" });
+      doc.setFontSize(14);
+      doc.text(`قد أتم بنجاح اختبار مادة`, 105, 70, { align: "center" });
+      doc.setFontSize(16);
+      doc.text(`${cert.subject}`, 105, 85, { align: "center" });
+      doc.setFontSize(14);
+      doc.text(`وحصل على درجة`, 105, 100, { align: "center" });
+      doc.setFontSize(18);
+      doc.text(`${cert.score} من 100`, 105, 115, { align: "center" });
+
+      doc.setFontSize(10);
+      doc.text("تاريخ الإصدار: " + cert.date, 15, 280);
+
+      doc.save(`شهادة_${cert.subject}.pdf`);
+    }
+  </script>
+</body>
+</html>

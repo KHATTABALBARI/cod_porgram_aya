@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📩 التقديم على الوظيفة - كود أكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #1e3a8a;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-back {
+      background-color: #facc15;
+      color: #1e3a8a;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      text-decoration: none;
+    }
+
+    .container {
+      background: white;
+      margin: 40px auto;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 700px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #1e3a8a;
+      margin-bottom: 1.8rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+      color: #1e3a8a;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.8rem;
+      margin-bottom: 1.2rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      background-color: #fefefe;
+    }
+
+    input[type="file"] {
+      padding: 0.5rem;
+      background-color: #fff;
+    }
+
+    textarea {
+      height: 100px;
+    }
+
+    button {
+      background-color: #1e40af;
+      color: white;
+      padding: 0.9rem 1.6rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #0f2e75;
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 1.5rem;
+      text-align: center;
+      color: #1e3a8a;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .note {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h3>📩 التقديم على وظيفة</h3>
+    <a href="jobs.html" class="btn-back">🔙 رجوع</a>
+  </header>
+
+  <div class="container">
+    <h2>📝 نموذج التقديم على الوظيفة</h2>
+    <form id="jobForm">
+      <label for="name">الاسم الكامل</label>
+      <input type="text" id="name" placeholder="أدخل اسمك الثلاثي" required>
+
+      <label for="email">البريد الإلكتروني</label>
+      <input type="email" id="email" placeholder="example@email.com" required>
+
+      <label for="phone">رقم الهاتف</label>
+      <input type="text" id="phone" placeholder="05xxxxxxxx" required>
+
+      <label for="cvFile">تحميل السيرة الذاتية (PDF فقط)</label>
+      <input type="file" id="cvFile" accept="application/pdf" required>
+      <p class="note">📎 تأكد أن ملف السيرة الذاتية بصيغة PDF وحديث.</p>
+
+      <label for="note">رسالة إضافية أو نبذة عنك</label>
+      <textarea id="note" placeholder="اكتب ملاحظات، إنجازات، أو رسالة للجهة..."></textarea>
+
+      <button type="submit">📤 إرسال الطلب</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('jobForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const file = document.getElementById('cvFile').files[0];
+      const note = document.getElementById('note').value.trim();
+
+      // التحقق البسيط
+      if (!name || !email || !phone || !file) {
+        alert('❗ يرجى تعبئة جميع الحقول المطلوبة');
+        return;
+      }
+
+      if (!file.name.endsWith('.pdf')) {
+        alert('❗ يجب أن يكون الملف بصيغة PDF فقط');
+        return;
+      }
+
+      // عرض البيانات في الكونسول
+      console.log('✅ تم إرسال الطلب بنجاح');
+      console.log('الاسم:', name);
+      console.log('الإيميل:', email);
+      console.log('الهاتف:', phone);
+      console.log('الملف:', file.name);
+      console.log('ملاحظات:', note);
+
+      alert('✅ تم إرسال الطلب بنجاح، سنتواصل معك قريبًا!');
+      document.getElementById('jobForm').reset();
+    });
+  </script>
+
+</body>
+</html>

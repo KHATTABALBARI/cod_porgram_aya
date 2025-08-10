@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📝 اختبارات الطالب - كود أكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      background-color: #f1f5f9;
+    }
+    .header {
+      background-color: #1e3a8a;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+    .back-button {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #facc15;
+      color: #1e3a8a;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .tests {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .test-card {
+      background-color: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      padding: 20px;
+      text-align: center;
+    }
+    .test-card h3 {
+      color: #1e3a8a;
+      margin-bottom: 10px;
+    }
+    .test-card p {
+      font-size: 14px;
+      color: #666;
+    }
+    .test-card a {
+      display: inline-block;
+      margin-top: 12px;
+      background-color: #1e3a8a;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .test-card a:hover {
+      background-color: #163d73;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <a href="student_dashboard.html" class="back-button">🔙 رجوع</a>
+    <h1>📝 اختبارات الطالب</h1>
+  </div>
+
+  <div class="tests">
+    <div class="test-card">
+      <h3>اختبار برمجة الويب</h3>
+      <p>أسئلة متعددة الخيارات حول HTML, CSS, JS</p>
+      <a href="test_ui.html">ابدأ الاختبار</a>
+    </div>
+    <div class="test-card">
+      <h3>اختبار الذكاء الاصطناعي</h3>
+      <p>أسئلة حول المفاهيم الأساسية وخوارزميات التعلم</p>
+      <a href="test_ai.html">ابدأ الاختبار</a>
+    </div>
+    <div class="test-card">
+      <h3>اختبار إدارة المشاريع</h3>
+      <p>أسئلة حول التخطيط، Agile، Trello</p>
+      <a href="test_pm.html">ابدأ الاختبار</a>
+    </div>
+  </div>
+
+</body>
+</html>

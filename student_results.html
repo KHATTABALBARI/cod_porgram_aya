@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📊 نتائج الطالب - كود أكاديمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #1e3a8a;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-back {
+      background-color: #facc15;
+      color: #1e3a8a;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 1rem;
+      text-align: center;
+    }
+    th {
+      background-color: #1e3a8a;
+      color: white;
+    }
+    .btn {
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-pass {
+      background-color: #22c55e;
+      color: white;
+    }
+    .btn-fail {
+      background-color: #ef4444;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📊 نتائج الطالب</h1>
+    <button class="btn-back" onclick="history.back()">🔙 رجوع</button>
+  </header>
+  <div class="container">
+    <h2>نتائج الدورات</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>اسم الدورة</th>
+          <th>الدرجة</th>
+          <th>التقدير</th>
+          <th>الحالة</th>
+          <th>إجراء</th>
+        </tr>
+      </thead>
+      <tbody id="resultsBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const results = [
+      { course: "البرمجة للمبتدئين", score: 85 },
+      { course: "الذكاء الاصطناعي", score: 42 }
+    ];
+
+    const tbody = document.getElementById("resultsBody");
+
+    results.forEach(res => {
+      let grade = "";
+      let status = "";
+      let action = "";
+
+      if (res.score >= 85) {
+        grade = "ممتاز";
+        status = "✔ ناجح";
+        action = `<button class='btn btn-pass' onclick="location.href='student_certificates.html'">عرض الشهادة</button>`;
+      } else if (res.score >= 65) {
+        grade = "جيد جدًا";
+        status = "✔ ناجح";
+        action = `<button class='btn btn-pass' onclick="location.href='student_certificates.html'">عرض الشهادة</button>`;
+      } else if (res.score >= 50) {
+        grade = "جيد";
+        status = "✔ ناجح";
+        action = `<button class='btn btn-pass' onclick="location.href='student_certificates.html'">عرض الشهادة</button>`;
+      } else {
+        grade = "راسب";
+        status = "✖ راسب";
+        action = `<button class='btn btn-fail' onclick="location.href='course-details.html?course=${encodeURIComponent(res.course)}'">إعادة الاختبار</button>`;
+      }
+
+      const row = `
+        <tr>
+          <td>${res.course}</td>
+          <td>${res.score}%</td>
+          <td>${grade}</td>
+          <td>${status}</td>
+          <td>${action}</td>
+        </tr>
+      `;
+
+      tbody.innerHTML += row;
+    });
+  </script>
+</body>
+</html>
